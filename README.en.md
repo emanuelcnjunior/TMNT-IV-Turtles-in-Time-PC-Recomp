@@ -41,6 +41,8 @@ The following illustrations were created to showcase the project. **These are pr
 
 ## 🎮 Controls and features
 
+In this build, open **Mods** in the launcher, find the **Cheats** group, enable your choices and start a new session. All 55 entries default to off. Choosing a cheat that writes the same address deselects the previous one.
+
 | Action | Keyboard | Controller |
 |---|---|---|
 | Quick Save | **F1** | **LT / L2** |

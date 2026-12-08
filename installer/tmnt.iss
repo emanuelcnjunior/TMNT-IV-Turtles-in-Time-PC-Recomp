@@ -31,7 +31,8 @@ Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortugue
 [Tasks]
 Name: "desktopicon"; Description: "Desktop shortcut / Atalho na Área de Trabalho"; Flags: unchecked
 [Files]
-Source: "{#StageDir}\*"; DestDir: "{app}"; Excludes: "*.sfc,*.smc,*.rom,*.bin,rom.cfg"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#StageDir}\*"; DestDir: "{app}"; Excludes: "mods\*,*.sfc,*.smc,*.rom,*.bin,rom.cfg"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#StageDir}\mods\preloaded\packages\tmnt.cheats\1.0.0\manifest.toml"; DestDir: "{localappdata}\TMNTIVRecomp\mods\preloaded\packages\tmnt.cheats\1.0.0"; Flags: ignoreversion
 [Messages]
 english.WelcomeLabel2=This installer does not include a game ROM. During installation, select your own original USA ROM of Teenage Mutant Ninja Turtles IV - Turtles in Time (SNES).
 brazilianportuguese.WelcomeLabel2=Este instalador não inclui a ROM do jogo. Durante a instalação, selecione sua própria ROM americana (USA) original de Teenage Mutant Ninja Turtles IV - Turtles in Time (SNES).

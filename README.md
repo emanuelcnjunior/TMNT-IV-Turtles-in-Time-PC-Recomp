@@ -41,6 +41,8 @@ As artes a seguir foram criadas para apresentar o projeto. **São ilustrações 
 
 ## 🎮 Controles e recursos
 
+Nesta compilação, abra **Mods** no launcher, procure o grupo **Cheats**, ative as opções desejadas e inicie uma nova sessão. As 55 opções começam desligadas. Escolher um cheat que escreve no mesmo endereço desativa a opção anterior.
+
 | Ação | Teclado | Controle |
 |---|---|---|
 | Salvamento rápido (Quick Save) | **F1** | **LT / L2** |

@@ -1,0 +1,840 @@
+format_version = 1
+id = "tmnt.cheats"
+version = "1.0.0"
+name = "TMNT IV Cheats"
+description = "USA cheat catalog"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "tmntivturtlesintime-usa"
+rom_sha256 = "5b82cdd6f2da56f43680d6a5021faebe2e06036d30602c1a7917aa414cf8b5f4"
+
+[[feature]]
+id = "cheat0"
+name = "Infinite health"
+description = "7E044A56"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat0"
+id = "tmnt.cheat0"
+
+[[plugin]]
+feature = "cheat0"
+id = "tmnt.ram-0044a"
+
+[[feature]]
+id = "cheat1"
+name = "Totally Invincible"
+description = "7E046E1C"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat1"
+id = "tmnt.cheat1"
+
+[[plugin]]
+feature = "cheat1"
+id = "tmnt.ram-0046e"
+
+[[feature]]
+id = "cheat2"
+name = "Enables 10 lives cheat code"
+description = "7E1BD00A"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat2"
+id = "tmnt.cheat2"
+
+[[feature]]
+id = "cheat3"
+name = "Enable Round Select On Start"
+description = "26C4-640F"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat3"
+id = "tmnt.cheat3"
+
+[[feature]]
+id = "cheat4"
+name = "Protection against most enemy attacks"
+description = "892F-0DD7"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat4"
+id = "tmnt.cheat4"
+
+[[feature]]
+id = "cheat5"
+name = "Infinite lives"
+description = "DDAC-6F67"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat5"
+id = "tmnt.cheat5"
+
+[[feature]]
+id = "cheat6"
+name = "Start with 1 life instead of 3 [Don't change lives setting in option screen]"
+description = "DD28-67D9"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat6"
+id = "tmnt.cheat6"
+
+[[plugin]]
+feature = "cheat6"
+id = "tmnt.rom-0d6bc"
+
+[[feature]]
+id = "cheat7"
+name = "Start with 5 lives [Don't change lives setting in option screen]"
+description = "D028-67D9"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat7"
+id = "tmnt.cheat7"
+
+[[plugin]]
+feature = "cheat7"
+id = "tmnt.rom-0d6bc"
+
+[[feature]]
+id = "cheat8"
+name = "Start with 10 lives [Don't change lives setting in option screen]"
+description = "DB28-67D9"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat8"
+id = "tmnt.cheat8"
+
+[[plugin]]
+feature = "cheat8"
+id = "tmnt.rom-0d6bc"
+
+[[feature]]
+id = "cheat9"
+name = "Start with 25 lives [Don't change lives setting in option screen]"
+description = "4028-67D9"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat9"
+id = "tmnt.cheat9"
+
+[[plugin]]
+feature = "cheat9"
+id = "tmnt.rom-0d6bc"
+
+[[feature]]
+id = "cheat10"
+name = "Start with 50 lives [Don't change lives setting in option screen]"
+description = "0B28-67D9"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat10"
+id = "tmnt.cheat10"
+
+[[plugin]]
+feature = "cheat10"
+id = "tmnt.rom-0d6bc"
+
+[[feature]]
+id = "cheat11"
+name = "Start with 75 lives [Don't change lives setting in option screen]"
+description = "5028-67D9"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat11"
+id = "tmnt.cheat11"
+
+[[plugin]]
+feature = "cheat11"
+id = "tmnt.rom-0d6bc"
+
+[[feature]]
+id = "cheat12"
+name = "Start with 100 lives [Don't change lives setting in option screen]"
+description = "BB28-67D9"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat12"
+id = "tmnt.cheat12"
+
+[[plugin]]
+feature = "cheat12"
+id = "tmnt.rom-0d6bc"
+
+[[feature]]
+id = "cheat13"
+name = "Start on level 2"
+description = "69B8-A42F+6FB8-A7FF+DDB8-A79F+DFB8-A4BF"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat13"
+id = "tmnt.cheat13"
+
+[[plugin]]
+feature = "cheat13"
+id = "tmnt.rom-217bb"
+
+[[plugin]]
+feature = "cheat13"
+id = "tmnt.rom-217bc"
+
+[[plugin]]
+feature = "cheat13"
+id = "tmnt.rom-217bd"
+
+[[plugin]]
+feature = "cheat13"
+id = "tmnt.rom-217ba"
+
+[[feature]]
+id = "cheat14"
+name = "Start on level 3"
+description = "69B8-A42F+6FB8-A7FF+DDB8-A79F"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat14"
+id = "tmnt.cheat14"
+
+[[plugin]]
+feature = "cheat14"
+id = "tmnt.rom-217bb"
+
+[[plugin]]
+feature = "cheat14"
+id = "tmnt.rom-217bc"
+
+[[plugin]]
+feature = "cheat14"
+id = "tmnt.rom-217bd"
+
+[[feature]]
+id = "cheat15"
+name = "Start on level 4"
+description = "69B8-A42F+6FB8-A7FF+DDB8-A79F+D7B8-A4BF"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat15"
+id = "tmnt.cheat15"
+
+[[plugin]]
+feature = "cheat15"
+id = "tmnt.rom-217bb"
+
+[[plugin]]
+feature = "cheat15"
+id = "tmnt.rom-217bc"
+
+[[plugin]]
+feature = "cheat15"
+id = "tmnt.rom-217bd"
+
+[[plugin]]
+feature = "cheat15"
+id = "tmnt.rom-217ba"
+
+[[feature]]
+id = "cheat16"
+name = "Start on level 5"
+description = "69B8-A42F+6FB8-A7FF+DDB8-A79F+D0B8-A4BF"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat16"
+id = "tmnt.cheat16"
+
+[[plugin]]
+feature = "cheat16"
+id = "tmnt.rom-217bb"
+
+[[plugin]]
+feature = "cheat16"
+id = "tmnt.rom-217bc"
+
+[[plugin]]
+feature = "cheat16"
+id = "tmnt.rom-217bd"
+
+[[plugin]]
+feature = "cheat16"
+id = "tmnt.rom-217ba"
+
+[[feature]]
+id = "cheat17"
+name = "Start on level 6"
+description = "69B8-A42F+6FB8-A7FF+DDB8-A79F+D9B8-A4BF"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat17"
+id = "tmnt.cheat17"
+
+[[plugin]]
+feature = "cheat17"
+id = "tmnt.rom-217bb"
+
+[[plugin]]
+feature = "cheat17"
+id = "tmnt.rom-217bc"
+
+[[plugin]]
+feature = "cheat17"
+id = "tmnt.rom-217bd"
+
+[[plugin]]
+feature = "cheat17"
+id = "tmnt.rom-217ba"
+
+[[feature]]
+id = "cheat18"
+name = "Start on level 7"
+description = "69B8-A42F+6FB8-A7FF+DDB8-A79F+D1B8-A4BF"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat18"
+id = "tmnt.cheat18"
+
+[[plugin]]
+feature = "cheat18"
+id = "tmnt.rom-217bb"
+
+[[plugin]]
+feature = "cheat18"
+id = "tmnt.rom-217bc"
+
+[[plugin]]
+feature = "cheat18"
+id = "tmnt.rom-217bd"
+
+[[plugin]]
+feature = "cheat18"
+id = "tmnt.rom-217ba"
+
+[[feature]]
+id = "cheat19"
+name = "Start on level 8"
+description = "69B8-A42F+6FB8-A7FF+DDB8-A79F+D5B8-A4BF"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat19"
+id = "tmnt.cheat19"
+
+[[plugin]]
+feature = "cheat19"
+id = "tmnt.rom-217bb"
+
+[[plugin]]
+feature = "cheat19"
+id = "tmnt.rom-217bc"
+
+[[plugin]]
+feature = "cheat19"
+id = "tmnt.rom-217bd"
+
+[[plugin]]
+feature = "cheat19"
+id = "tmnt.rom-217ba"
+
+[[feature]]
+id = "cheat20"
+name = "Start on level 9"
+description = "69B8-A42F+6FB8-A7FF+DDB8-A79F+D6B8-A4BF"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat20"
+id = "tmnt.cheat20"
+
+[[plugin]]
+feature = "cheat20"
+id = "tmnt.rom-217bb"
+
+[[plugin]]
+feature = "cheat20"
+id = "tmnt.rom-217bc"
+
+[[plugin]]
+feature = "cheat20"
+id = "tmnt.rom-217bd"
+
+[[plugin]]
+feature = "cheat20"
+id = "tmnt.rom-217ba"
+
+[[feature]]
+id = "cheat21"
+name = "Start on level 10"
+description = "69B8-A42F+6FB8-A7FF+DDB8-A79F+DBB8-A4BF"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat21"
+id = "tmnt.cheat21"
+
+[[plugin]]
+feature = "cheat21"
+id = "tmnt.rom-217bb"
+
+[[plugin]]
+feature = "cheat21"
+id = "tmnt.rom-217bc"
+
+[[plugin]]
+feature = "cheat21"
+id = "tmnt.rom-217bd"
+
+[[plugin]]
+feature = "cheat21"
+id = "tmnt.rom-217ba"
+
+[[feature]]
+id = "cheat22"
+name = "Walk Through Walls"
+description = "3CAF-0DD4+3C36-6767+3C24-6D67+3C2C-0467+3C2C-6FA7+3CAE-D764"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat22"
+id = "tmnt.cheat22"
+
+[[feature]]
+id = "cheat23"
+name = "In Game Event Modifier"
+description = "7E007002"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat23"
+id = "tmnt.cheat23"
+
+[[feature]]
+id = "cheat24"
+name = "Invincibility"
+description = "3C86-0764+CB86-07A4+D48B-0DD4+DD8B-0D04+B98B-0D64"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat24"
+id = "tmnt.cheat24"
+
+[[plugin]]
+feature = "cheat24"
+id = "tmnt.rom-0398f"
+
+[[plugin]]
+feature = "cheat24"
+id = "tmnt.rom-03992"
+
+[[feature]]
+id = "cheat25"
+name = "One Hit Kill"
+description = "6D6C-0F2F"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat25"
+id = "tmnt.cheat25"
+
+[[feature]]
+id = "cheat26"
+name = "Hit Anywhere P1"
+description = "EA66-67AA"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat26"
+id = "tmnt.cheat26"
+
+[[feature]]
+id = "cheat27"
+name = "Hit Anywhere P2"
+description = "EA6B-67AA"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat27"
+id = "tmnt.cheat27"
+
+[[feature]]
+id = "cheat28"
+name = "Level Modifier"
+description = "7E008200"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat28"
+id = "tmnt.cheat28"
+
+[[plugin]]
+feature = "cheat28"
+id = "tmnt.ram-00082"
+
+[[feature]]
+id = "cheat29"
+name = "Weapon / Turtle Modifier"
+description = "7E041402"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat29"
+id = "tmnt.cheat29"
+
+[[plugin]]
+feature = "cheat29"
+id = "tmnt.ram-00414"
+
+[[feature]]
+id = "cheat30"
+name = "Spin Attack Lasts"
+description = "7E044232"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat30"
+id = "tmnt.cheat30"
+
+[[feature]]
+id = "cheat31"
+name = "1 Hit Kills"
+description = "7E091A00+7E098A00+7E09FA00+7E0A6A00+7E0ADA00+7E0B4A00+7E0BBA00"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat31"
+id = "tmnt.cheat31"
+
+[[plugin]]
+feature = "cheat31"
+id = "tmnt.ram-0091a"
+
+[[feature]]
+id = "cheat32"
+name = "Every Defeated Enemy Yields 1UP"
+description = "7E1A9C99"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat32"
+id = "tmnt.cheat32"
+
+[[feature]]
+id = "cheat33"
+name = "Character Modifier P1"
+description = "7E041402"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat33"
+id = "tmnt.cheat33"
+
+[[plugin]]
+feature = "cheat33"
+id = "tmnt.ram-00414"
+
+[[feature]]
+id = "cheat34"
+name = "Invincible P1 (Flashes)"
+description = "7E046E20"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat34"
+id = "tmnt.cheat34"
+
+[[plugin]]
+feature = "cheat34"
+id = "tmnt.ram-0046e"
+
+[[feature]]
+id = "cheat35"
+name = "Player 1 Has \"X\" Lives"
+description = "7E1AA000"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat35"
+id = "tmnt.cheat35"
+
+[[feature]]
+id = "cheat36"
+name = "Player 2 Has \"X\" Lives"
+description = "7E1AE000"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat36"
+id = "tmnt.cheat36"
+
+[[feature]]
+id = "cheat37"
+name = "Player 1 Has Health Restored When PAR Is Turned On"
+description = "7E044A50"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat37"
+id = "tmnt.cheat37"
+
+[[plugin]]
+feature = "cheat37"
+id = "tmnt.ram-0044a"
+
+[[feature]]
+id = "cheat38"
+name = "Player 2 Has Health Restored When PAR Is Turned On"
+description = "7E04BA50"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat38"
+id = "tmnt.cheat38"
+
+[[feature]]
+id = "cheat39"
+name = "Start From Any Level"
+description = "7E008201"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat39"
+id = "tmnt.cheat39"
+
+[[plugin]]
+feature = "cheat39"
+id = "tmnt.ram-00082"
+
+[[feature]]
+id = "cheat40"
+name = "Super Shredder Has No Energy"
+description = "7E091A00"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat40"
+id = "tmnt.cheat40"
+
+[[plugin]]
+feature = "cheat40"
+id = "tmnt.ram-0091a"
+
+[[feature]]
+id = "cheat41"
+name = "Lifebar Modifier P1"
+description = "7E1A9A00"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat41"
+id = "tmnt.cheat41"
+
+[[feature]]
+id = "cheat42"
+name = "P1 Animation Modifier"
+description = "7E042804"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat42"
+id = "tmnt.cheat42"
+
+[[feature]]
+id = "cheat43"
+name = "Menu Modifier"
+description = "7E003200"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat43"
+id = "tmnt.cheat43"
+
+[[feature]]
+id = "cheat44"
+name = "Special Attack doesn't drain Health - Both Players"
+description = "89AB-6FAD"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat44"
+id = "tmnt.cheat44"
+
+[[feature]]
+id = "cheat45"
+name = "Infinite Time - Time Trial"
+description = "C920-A7F4"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat45"
+id = "tmnt.cheat45"
+
+[[feature]]
+id = "cheat46"
+name = "Infinite Time - Versus"
+description = "C924-ADB4"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat46"
+id = "tmnt.cheat46"
+
+[[feature]]
+id = "cheat47"
+name = "P2 Invincibility (blinking)"
+description = "7E04DE20"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat47"
+id = "tmnt.cheat47"
+
+[[feature]]
+id = "cheat48"
+name = "Infinite Time"
+description = "7E009699"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat48"
+id = "tmnt.cheat48"
+
+[[feature]]
+id = "cheat49"
+name = "Freeze Timer"
+description = "7E009802"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat49"
+id = "tmnt.cheat49"
+
+[[feature]]
+id = "cheat50"
+name = "Select up to 10 Lives in Options Menu"
+description = "7E1FFA01"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat50"
+id = "tmnt.cheat50"
+
+[[feature]]
+id = "cheat51"
+name = "Raphael starts with more Health (as much as Don, but still less than Leo and Mike)"
+description = "0DB0-6D09+0DB7-6705"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat51"
+id = "tmnt.cheat51"
+
+[[feature]]
+id = "cheat52"
+name = "Untouchable"
+description = "DD89-0464+BB81-0DD4+BBCF-A7D7"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat52"
+id = "tmnt.cheat52"
+
+[[feature]]
+id = "cheat53"
+name = "Invincibility - Both Players"
+description = "FC86-07A4+B98B-0D64+6D8B-0764"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat53"
+id = "tmnt.cheat53"
+
+[[plugin]]
+feature = "cheat53"
+id = "tmnt.rom-0398f"
+
+[[plugin]]
+feature = "cheat53"
+id = "tmnt.rom-03992"
+
+[[feature]]
+id = "cheat54"
+name = "Hard Mode Always Selected"
+description = "7E1FF202"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat54"
+id = "tmnt.cheat54"

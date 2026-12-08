@@ -40,8 +40,11 @@ set(SNESRECOMP_ENABLE_MODS ON CACHE BOOL
     "Mod package loader + trusted plugins (required for every title)" FORCE)
 include(${SNESRECOMP_ROOT}/runner/runner.cmake)
 
+option(TMNT_CHEAT_TEST "Build the ROM-free cheat catalog probe" OFF)
 set(_tmnt_entry src/main.c)
-if(TMNT_SAVE_RUNTIME_PROBE)
+if(TMNT_CHEAT_TEST)
+    set(_tmnt_entry tests/cheat_probe.c)
+elseif(TMNT_SAVE_RUNTIME_PROBE)
     set(_tmnt_entry tests/save_runtime_probe.c)
 elseif(TMNT_HD_TEST STREQUAL "gpu")
     set(_tmnt_entry tests/graphics_gpu_probe.c)
@@ -60,6 +63,7 @@ add_executable(TmntIvTurtlesInTimeSNESRecomp
     ${_tmnt_entry}
     src/host_contract.c
     src/game_rtl.c
+    src/cheats.c
     src/game_save.c
     src/gen_stubs.c
 )
@@ -69,6 +73,7 @@ add_executable(TmntIvTurtlesInTimeSNESRecomp
 file(GLOB_RECURSE _save_sources CONFIGURE_DEPENDS
     "${SNESRECOMP_ROOT}/runner/src/*.c" "${SNESRECOMP_ROOT}/runner/src/*.h"
     "${CMAKE_SOURCE_DIR}/src/*.c" "${CMAKE_SOURCE_DIR}/src/*.h"
+    "${CMAKE_SOURCE_DIR}/src/cheat_catalog.inc"
     "${CMAKE_SOURCE_DIR}/recomp/*.cfg")
 set(_save_contract "tmnt4-save-v1;${CMAKE_C_COMPILER_ID};${CMAKE_C_COMPILER_VERSION};${CMAKE_SIZEOF_VOID_P}")
 string(APPEND _save_contract ";${CMAKE_BUILD_TYPE};${CMAKE_C_FLAGS};${CMAKE_C_FLAGS_RELEASE}")

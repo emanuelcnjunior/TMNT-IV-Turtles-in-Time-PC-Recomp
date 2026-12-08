@@ -46,6 +46,10 @@ foreach ($item in $required) {
  New-Item -ItemType Directory -Force (Split-Path $dst) | Out-Null
  Copy-Item $src $dst
 }
+# Stage just the built-in cheat catalog. The retail host reads mods from its user data folder.
+$catalog = 'mods/preloaded/packages/tmnt.cheats/1.0.0'
+$destination = New-Item -ItemType Directory -Force (Join-Path $stage $catalog)
+Copy-Item (Join-Path (Split-Path $exe) "$catalog/manifest.toml") $destination.FullName
 # Include the existing launcher cover and its source attribution.
 $licenses = Join-Path $stage 'licenses'
 New-Item -ItemType Directory $licenses | Out-Null
