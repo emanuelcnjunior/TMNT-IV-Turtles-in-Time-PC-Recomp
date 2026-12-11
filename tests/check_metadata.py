@@ -1,7 +1,7 @@
 """Validate board metadata against the published schema and the build identity."""
 import json
 from pathlib import Path
-from urllib.request import urlopen
+import subprocess
 
 from jsonschema import Draft202012Validator
 
@@ -9,8 +9,8 @@ root = Path(__file__).resolve().parents[1]
 metadata = json.loads((root / ".recomp.json").read_text(encoding="utf-8"))
 schema_url = "https://recomp.fyi/schema/v1.json"
 assert metadata["$schema"] == schema_url
-with urlopen(schema_url, timeout=30) as response:
-    schema = json.load(response)
+schema = json.loads(subprocess.check_output(["curl", "--fail", "--silent", "--show-error",
+                                             "--max-time", "30", schema_url]))
 Draft202012Validator.check_schema(schema)
 Draft202012Validator(schema).validate(metadata)
 identity = dict(line.strip().split("=", 1) for line in
