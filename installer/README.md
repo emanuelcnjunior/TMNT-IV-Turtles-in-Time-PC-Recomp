@@ -1,4 +1,10 @@
-# Windows release 1.0.2
+# Candidato Windows v1.0.3
+
+O script `installer/build.ps1` gera o instalador e o ZIP x64 em `dist/`, com um SHA-256 por arquivo. Use o ambiente VS x64 e a regeneração descritos abaixo. O ZIP leva o executável na raiz, o CRT, recursos do launcher, catálogo de cheats e licenças. A capa de terceiros fica fora do ZIP. Extraia a pasta inteira, execute o programa e selecione a ROM USA sem cabeçalho. A importação e os dados do usuário ficam em LocalAppData. Execute `python tests/check_windows_zip.py <zip> <rom>` para testar a distribuição. O workflow manual **Build Windows release candidate** exige um runner privado com a ROM, acesso aos submódulos, ISCC e ferramentas no PATH. Entrega artefatos para revisão do mantenedor.
+
+The build script creates the installer and root-executable ZIP with separate SHA-256 files. Extract the full ZIP, run the executable and select a compatible USA ROM. User data lives in LocalAppData. Maintainers can run the ZIP check above or dispatch the Windows candidate workflow on a provisioned private runner.
+
+## Histórico do instalador v1.0.2
 
 O jogador baixa apenas `TMNT-IV-Turtles-in-Time-PC-Setup-v1.0.2.exe`.
 Windows 10 1903 ou posterior, x64, com driver gráfico OpenGL compatível com o jogo.
