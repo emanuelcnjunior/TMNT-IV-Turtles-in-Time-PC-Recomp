@@ -1,0 +1,31 @@
+name: Build Windows release candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    # A maintainer-managed runner provides a private ROM, submodule access,
+    # VS x64 developer environment, CRT redistributables and Inno Setup.
+    runs-on: [self-hosted, Windows, X64, tmnt-release]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: git submodule update --init --recursive
+      - shell: bash
+        run: bash tools/regen.sh --rom "$SNESRECOMP_ROM"
+      - shell: powershell
+        run: ./installer/build.ps1
+      - shell: powershell
+        run: |
+          $version = (Get-Content VERSION -Raw).Trim()
+          python tests/check_windows_zip.py "dist/TMNT-IV-Turtles-in-Time-PC-v$version-windows-x86_64.zip" "$env:SNESRECOMP_ROM"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-release-candidate
+          path: |
+            dist/TMNT-IV-Turtles-in-Time-PC-*.exe
+            dist/TMNT-IV-Turtles-in-Time-PC-*.zip
+            dist/TMNT-IV-Turtles-in-Time-PC-*.sha256
+          if-no-files-found: error

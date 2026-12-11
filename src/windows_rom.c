@@ -49,6 +49,34 @@ static int store_rom(const wchar_t *dir, const wchar_t *dest, const unsigned cha
     if (!ok) DeleteFileW(temp);
     return ok;
 }
+/* The installer stages this catalog in user data. Portable installs carry
+ * the same built-in package beside the executable. Seed only missing files. */
+static int seed_user_files(const wchar_t *dir) {
+    const wchar_t *package = L"\\mods\\preloaded\\packages\\tmnt.cheats\\1.0.0";
+    wchar_t source[MAX_PATH], folder[MAX_PATH], dest[MAX_PATH];
+    DWORD n = GetModuleFileNameW(NULL, source, MAX_PATH);
+    if (!n || n >= MAX_PATH) return 0;
+    wchar_t *last = wcsrchr(source, L'\\');
+    if (!last) return 0;
+    *last = 0;
+    wchar_t legacy[MAX_PATH];
+    if (wcslen(source) + 15 >= MAX_PATH) return 0;
+    swprintf_s(legacy, MAX_PATH, L"%s\\keybinds.ini", source);
+    swprintf_s(dest, MAX_PATH, L"%s\\keybinds.ini", dir);
+    if (GetFileAttributesW(dest) == INVALID_FILE_ATTRIBUTES &&
+        GetFileAttributesW(legacy) != INVALID_FILE_ATTRIBUTES &&
+        !CopyFileW(legacy, dest, TRUE) && GetLastError() != ERROR_FILE_EXISTS) return 0;
+    if (wcslen(source) + wcslen(package) + 16 >= MAX_PATH) return 0;
+    wcscat_s(source, MAX_PATH, package);
+    wcscat_s(source, MAX_PATH, L"\\manifest.toml");
+    if (GetFileAttributesW(source) == INVALID_FILE_ATTRIBUTES)
+        return GetLastError() == ERROR_PATH_NOT_FOUND || GetLastError() == ERROR_FILE_NOT_FOUND;
+    if (swprintf_s(folder, MAX_PATH, L"%s%s", dir, package) < 0 ||
+        swprintf_s(dest, MAX_PATH, L"%s\\manifest.toml", folder) < 0) return 0;
+    int status = SHCreateDirectoryExW(NULL, folder, NULL);
+    if (status != ERROR_SUCCESS && status != ERROR_ALREADY_EXISTS) return 0;
+    return CopyFileW(source, dest, TRUE) || GetLastError() == ERROR_FILE_EXISTS;
+}
 /* --validate-rom and --import-rom are noninteractive release acceptance probes. */
 int tmnt_windows_main(int argc, char **argv, int (*run)(int, char **)) {
     int wc; wchar_t **wa = CommandLineToArgvW(GetCommandLineW(), &wc);
@@ -57,8 +85,8 @@ int tmnt_windows_main(int argc, char **argv, int (*run)(int, char **)) {
     int import = wc == 3 && !wcscmp(wa[1], L"--import-rom");
     if (validate) { unsigned char *p = read_rom(wa[2]); int ok = p != NULL; free(p); LocalFree(wa); return ok ? 0 : 2; }
     wchar_t dir[MAX_PATH], dest[MAX_PATH], selected[MAX_PATH] = L"";
-    if (FAILED(SHGetFolderPathW(NULL, CSIDL_LOCAL_APPDATA, NULL, SHGFP_TYPE_CURRENT, dir)) ||
-        wcslen(dir) + 110 >= MAX_PATH) { LocalFree(wa); return 1; }
+    DWORD data_len = GetEnvironmentVariableW(L"LOCALAPPDATA", dir, MAX_PATH);
+    if (!data_len || data_len >= MAX_PATH - 110) { LocalFree(wa); return 1; }
     wcscat_s(dir, MAX_PATH, L"\\TMNTIVRecomp");
     if (SHCreateDirectoryExW(NULL, dir, NULL) != ERROR_SUCCESS && GetFileAttributesW(dir) == INVALID_FILE_ATTRIBUTES) {
         error(L"Não foi possível criar a pasta de dados. / Cannot create the user data folder."); LocalFree(wa); return 1;
@@ -98,7 +126,10 @@ int tmnt_windows_main(int argc, char **argv, int (*run)(int, char **)) {
     }
     if (!WideCharToMultiByte(CP_UTF8, 0, dest, -1, rom, sizeof(rom), NULL, NULL) ||
         !WideCharToMultiByte(CP_UTF8, 0, cfg, -1, config, sizeof(config), NULL, NULL)) return 1;
-    SetCurrentDirectoryW(dir);
+    if (!seed_user_files(dir) || !SetCurrentDirectoryW(dir)) {
+        error(L"Cannot prepare user data. / Falha ao preparar os dados do jogador.");
+        return 1;
+    }
     char *args[] = {argv[0], "--launcher", "--config", config, "--rom", rom, NULL};
     return run(6, args);
 }
