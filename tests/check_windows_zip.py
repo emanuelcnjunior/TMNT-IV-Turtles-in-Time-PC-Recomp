@@ -21,6 +21,9 @@ with tempfile.TemporaryDirectory(prefix="TMNT [teste] ação ") as directory, Zi
     assert {exe, "msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll",
             "assets/fonts/LatoLatin-Regular.ttf", "assets/img/pad.tga",
             "mods/preloaded/packages/tmnt.cheats/1.0.0/manifest.toml"} <= set(names)
+    catalog = "mods/preloaded/packages/tmnt.cheats/1.0.0/manifest.toml"
+    expected = Path(__file__).resolve().parents[1] / catalog
+    assert bundle.read(catalog).replace(b"\r\n", b"\n") == expected.read_bytes().replace(b"\r\n", b"\n")
     for item in manifest:
         path = PurePosixPath(item["path"])
         assert not path.is_absolute() and ".." not in path.parts and ":" not in str(path)
