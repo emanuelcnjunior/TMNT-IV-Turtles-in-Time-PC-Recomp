@@ -1,4 +1,4 @@
-# Candidato Windows v1.0.3
+# Candidato Windows v1.0.4
 
 O script `installer/build.ps1` gera o instalador e o ZIP x64 em `dist/`, com um SHA-256 por arquivo. Use o ambiente VS x64 e a regeneração descritos abaixo. O ZIP leva o executável na raiz, o CRT, recursos do launcher, catálogo de cheats e licenças. A capa de terceiros fica fora do ZIP. Extraia a pasta inteira, execute o programa e selecione a ROM USA sem cabeçalho. A importação e os dados do usuário ficam em LocalAppData (ou em `RECOMPLAUNCHER_DATA`, quando definida pelo RecompLauncher). Execute `python tests/check_windows_zip.py <zip> <rom>` para testar a distribuição. O workflow manual **Build Windows release candidate** exige um runner privado com a ROM, acesso aos submódulos, ISCC e ferramentas no PATH. Entrega artefatos para revisão do mantenedor.
 
