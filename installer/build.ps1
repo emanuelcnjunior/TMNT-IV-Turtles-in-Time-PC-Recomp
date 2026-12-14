@@ -4,7 +4,7 @@ param(
  [string]$Iscc = 'ISCC.exe',
  [string]$CrtDir = '',
  [ValidatePattern('^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$')]
- [string]$Version = '1.0.2',
+ [string]$Version = (Get-Content (Join-Path $PSScriptRoot '../VERSION') -Raw).Trim(),
  [switch]$SkipBuild
 )
 $ErrorActionPreference = 'Stop'
@@ -57,10 +57,16 @@ Copy-Item LICENSE (Join-Path $licenses 'project.txt')
 Copy-Item launcher_assets/img/BOXART_SOURCE.txt (Join-Path $licenses 'BOXART_SOURCE.txt')
 Copy-Item snesrecomp/LICENSE (Join-Path $licenses 'framework.txt')
 Copy-Item snesrecomp/THIRD_PARTY_ATTRIBUTION.md $licenses
-$licenseRoots = @((Join-Path $root 'recomp-ui'), (Join-Path $build '_deps/sdl3-src')) | Where-Object { Test-Path $_ }
-Get-ChildItem $licenseRoots -Recurse -File -Include '*LICENSE*','*COPYING*','*OFL*' | ForEach-Object {
- $name = ($_.FullName.Substring($root.Length+1) -replace '[:\\/]', '_')
- Copy-Item $_.FullName (Join-Path $licenses $name)
+$sdlSource = (Join-Path $build '_deps/sdl3-src')
+if ($cache -match '(?m)^SDL3_SOURCE_DIR:STATIC=([^\r\n]+)') { $sdlSource = $Matches[1] }
+foreach ($licenseRoot in @((Join-Path $root 'recomp-ui'), $sdlSource)) {
+ if (!(Test-Path -LiteralPath $licenseRoot)) { throw "License source missing: $licenseRoot" }
+ $prefix = Split-Path $licenseRoot -Leaf
+ Get-ChildItem -LiteralPath $licenseRoot -Recurse -File | Where-Object { $_.Name -match 'LICENSE|COPYING|OFL' } | ForEach-Object {
+  $name = $prefix + '_' + ($_.FullName.Substring($licenseRoot.Length+1) -replace '[:\\/]', '_')
+  if ($_.Name -eq 'SDL_copying.h') { $name += '.txt' }
+  Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $licenses $name)
+ }
 }
 if (!$CrtDir) {
  if ($env:VCToolsRedistDir) { $CrtDir = Join-Path $env:VCToolsRedistDir 'x64/Microsoft.VC143.CRT' }
@@ -83,6 +89,8 @@ $manifest = Get-ChildItem $stage -File -Recurse | ForEach-Object {
  [ordered]@{ path=$_.FullName.Substring($stage.Length+1); bytes=$_.Length; sha256=(Get-FileHash $_.FullName -Algorithm SHA256).Hash }
 }
 $manifest | ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $stage 'manifest.json')
+# Build from the audited stage, excluding the third-party cover from the ZIP.
+Invoke-Native python @('scripts/package_windows.py', $stage, $Version)
 Invoke-Native $Iscc @("/DStageDir=$stage", "/DOutputDir=$(Join-Path $root 'dist')", "/DReleaseVersion=$Version", 'installer/tmnt.iss')
 $setup = Join-Path $root "dist/TMNT-IV-Turtles-in-Time-PC-Setup-v$Version.exe"
 (Get-FileHash $setup -Algorithm SHA256).Hash + '  ' + (Split-Path $setup -Leaf) | Set-Content ($setup + '.sha256')

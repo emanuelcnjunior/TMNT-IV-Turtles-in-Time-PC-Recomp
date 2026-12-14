@@ -1,0 +1,40 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Teenage Mutant Ninja Turtles IV: Turtles in Time",
+  "wikidata": "Q108219422",
+  "project": "TMNT IV: Turtles in Time PC Recomp",
+  "system": "SNES",
+  "type": "recomp",
+  "status": "released",
+  "targets": [
+    "Windows",
+    "Linux"
+  ],
+  "approach": "Static recompilation of 65C816 code to C.",
+  "toolchain": "SNESRecomp",
+  "original": {
+    "region": "USA",
+    "sha1": "4f8fc0f45023e0339e501054b253c33f479a001a"
+  },
+  "maintainers": [
+    {
+      "name": "emanuelcnjunior",
+      "link": "https://github.com/emanuelcnjunior"
+    }
+  ],
+  "links": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/emanuelcnjunior/TMNT-IV-Turtles-in-Time-PC-Recomp/releases"
+    },
+    {
+      "label": "Issue tracker",
+      "url": "https://github.com/emanuelcnjunior/TMNT-IV-Turtles-in-Time-PC-Recomp/issues"
+    }
+  ],
+  "help": [
+    "Identical-controller testing on Windows",
+    "Linux compatibility testing"
+  ],
+  "notes": "Public Windows release and experimental Linux build. Requires a user-supplied compatible USA ROM."
+}

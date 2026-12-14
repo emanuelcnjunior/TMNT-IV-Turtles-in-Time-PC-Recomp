@@ -1,13 +1,13 @@
 ﻿/* Windows retail ROM gate. Never strips copier headers or trusts filenames. */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
-#include <shlobj.h>
 #include <shellapi.h>
 #include <stdlib.h>
 #include <commdlg.h>
 #include <stdio.h>
 #include <stdint.h>
 #include "sha256.h"
+#include "user_data.h"
 #include "snesrecomp_rom_identity.h"
 
 static const wchar_t canonical[] = L"Teenage Mutant Ninja Turtles IV - Turtles in Time (USA).sfc";
@@ -49,25 +49,31 @@ static int store_rom(const wchar_t *dir, const wchar_t *dest, const unsigned cha
     if (!ok) DeleteFileW(temp);
     return ok;
 }
+/* The installer stages this catalog in user data. Portable installs carry
+ * the same built-in package beside the executable. Seed only missing files. */
+static int seed_user_files(const wchar_t *dir) {
+    return tmnt_seed_user_files_w(dir);
+}
 /* --validate-rom and --import-rom are noninteractive release acceptance probes. */
 int tmnt_windows_main(int argc, char **argv, int (*run)(int, char **)) {
     int wc; wchar_t **wa = CommandLineToArgvW(GetCommandLineW(), &wc);
     if (!wa) return 1;
     int validate = wc == 3 && !wcscmp(wa[1], L"--validate-rom");
     int import = wc == 3 && !wcscmp(wa[1], L"--import-rom");
+    int rom_arg = wc == 3 && !wcscmp(wa[1], L"--rom");
     if (validate) { unsigned char *p = read_rom(wa[2]); int ok = p != NULL; free(p); LocalFree(wa); return ok ? 0 : 2; }
-    wchar_t dir[MAX_PATH], dest[MAX_PATH], selected[MAX_PATH] = L"";
-    if (FAILED(SHGetFolderPathW(NULL, CSIDL_LOCAL_APPDATA, NULL, SHGFP_TYPE_CURRENT, dir)) ||
-        wcslen(dir) + 110 >= MAX_PATH) { LocalFree(wa); return 1; }
-    wcscat_s(dir, MAX_PATH, L"\\TMNTIVRecomp");
-    if (SHCreateDirectoryExW(NULL, dir, NULL) != ERROR_SUCCESS && GetFileAttributesW(dir) == INVALID_FILE_ATTRIBUTES) {
+    wchar_t dir[TMNT_USER_PATH_CAP], dest[TMNT_USER_PATH_CAP], selected[MAX_PATH] = L"";
+    if (!tmnt_resolve_windows_data_dir(dir, TMNT_USER_PATH_CAP, NULL) ||
+        wcslen(dir) + 65 >= MAX_PATH) { LocalFree(wa); return 1; }
+    if (!tmnt_create_dirs_w(dir)) {
         error(L"Não foi possível criar a pasta de dados. / Cannot create the user data folder."); LocalFree(wa); return 1;
     }
-    swprintf_s(dest, MAX_PATH, L"%s\\%s", dir, canonical);
+    if (!tmnt_join_w(dest, TMNT_USER_PATH_CAP, dir, canonical)) { LocalFree(wa); return 1; }
     unsigned char *data = import ? NULL : read_rom(dest);
     if (data) free(data);
     else for (;;) {
-        if (import) wcscpy_s(selected, MAX_PATH, wa[2]);
+        const wchar_t *candidate = selected;
+        if (import || rom_arg) candidate = wa[2];
         else {
             OPENFILENAMEW picker = {0}; picker.lStructSize = sizeof(picker);
             picker.lpstrTitle = L"Selecione sua ROM USA original / Select your original USA ROM";
@@ -76,10 +82,11 @@ int tmnt_windows_main(int argc, char **argv, int (*run)(int, char **)) {
             picker.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
             if (!GetOpenFileNameW(&picker)) { LocalFree(wa); return 0; }
         }
-        data = read_rom(selected);
+        data = read_rom(candidate);
         if (!data) {
             if (import) { LocalFree(wa); return 2; }
             error(L"ROM incompatível, corrompida ou ilegível. Selecione a versão USA original sem cabeçalho (1048576 bytes).\n\nIncompatible, corrupt or unreadable ROM. Select the original USA version without a copier header (1048576 bytes).\n\nSHA-256: 5b82cdd6f2da56f43680d6a5021faebe2e06036d30602c1a7917aa414cf8b5f4");
+            if (rom_arg) { LocalFree(wa); return 2; }
             continue;
         }
         int ok = store_rom(dir, dest, data); free(data);
@@ -89,8 +96,9 @@ int tmnt_windows_main(int argc, char **argv, int (*run)(int, char **)) {
     LocalFree(wa);
     if (import) return 0;
     /* The retail executable manifest opts the CRT into UTF-8 paths. */
-    char rom[MAX_PATH*3], config[MAX_PATH*3]; wchar_t cfg[MAX_PATH];
-    swprintf_s(cfg, MAX_PATH, L"%s\\config.ini", dir);
+    char rom[TMNT_USER_PATH_CAP * 3], config[TMNT_USER_PATH_CAP * 3];
+    wchar_t cfg[TMNT_USER_PATH_CAP];
+    if (!tmnt_join_w(cfg, TMNT_USER_PATH_CAP, dir, L"config.ini")) return 1;
     if (GetFileAttributesW(cfg) == INVALID_FILE_ATTRIBUTES &&
         !WritePrivateProfileStringW(L"Graphics", L"Fullscreen", L"1", cfg)) {
         error(L"Não foi possível salvar a configuração. / Cannot save settings.");
@@ -98,7 +106,10 @@ int tmnt_windows_main(int argc, char **argv, int (*run)(int, char **)) {
     }
     if (!WideCharToMultiByte(CP_UTF8, 0, dest, -1, rom, sizeof(rom), NULL, NULL) ||
         !WideCharToMultiByte(CP_UTF8, 0, cfg, -1, config, sizeof(config), NULL, NULL)) return 1;
-    SetCurrentDirectoryW(dir);
+    if (!seed_user_files(dir) || !SetCurrentDirectoryW(dir)) {
+        error(L"Cannot prepare user data. / Falha ao preparar os dados do jogador.");
+        return 1;
+    }
     char *args[] = {argv[0], "--launcher", "--config", config, "--rom", rom, NULL};
     return run(6, args);
 }

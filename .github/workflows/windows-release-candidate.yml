@@ -1,0 +1,50 @@
+name: Build Windows release candidate
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/package_windows.py'
+      - 'tests/check_portable_stage.py'
+      - 'config/tmnt-usa.cht'
+      - 'tools/generate_cheats.py'
+      - 'mods/preloaded/**'
+      - 'src/cheat_catalog.inc'
+      - '.github/workflows/windows-release-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/check_portable_stage.py
+  package:
+    if: github.event_name == 'workflow_dispatch'
+    needs: stage
+    # A maintainer-managed runner provides a private ROM, submodule access,
+    # VS x64 developer environment, CRT redistributables and Inno Setup.
+    runs-on: [self-hosted, Windows, X64, tmnt-release]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: git submodule update --init --recursive
+      - shell: bash
+        run: bash tools/regen.sh --rom "$SNESRECOMP_ROM"
+      - shell: powershell
+        run: ./installer/build.ps1
+      - shell: powershell
+        run: |
+          $version = (Get-Content VERSION -Raw).Trim()
+          python tests/check_windows_zip.py "dist/TMNT-IV-Turtles-in-Time-PC-v$version-windows-x86_64.zip" "$env:SNESRECOMP_ROM"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-release-candidate
+          path: |
+            dist/TMNT-IV-Turtles-in-Time-PC-*.exe
+            dist/TMNT-IV-Turtles-in-Time-PC-*.zip
+            dist/TMNT-IV-Turtles-in-Time-PC-*.sha256
+          if-no-files-found: error

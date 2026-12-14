@@ -3,6 +3,12 @@ project(TmntIvTurtlesInTimeSNESRecomp C CXX)
 
 set(CMAKE_C_STANDARD 11)
 option(TMNT_RETAIL_WINDOWS "Build the end-user Windows ROM import flow" OFF)
+if(MSVC AND TMNT_RETAIL_WINDOWS)
+    # SDL and the runner include __FILE__ in diagnostics. Keep paths relative.
+    file(TO_NATIVE_PATH "${CMAKE_SOURCE_DIR}" _tmnt_source_prefix)
+    add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:/d1trimfile:${_tmnt_source_prefix}>")
+    add_link_options("/PDBALTPATH:%_PDB%")
+endif()
 option(TMNT_SAVE_RUNTIME_PROBE "Build private-ROM save integration probe instead of desktop entry" OFF)
 set(TMNT_HD_TEST "" CACHE STRING "Optional synthetic graphics test entry: gpu, packs, or runtime")
 set_property(CACHE TMNT_HD_TEST PROPERTY STRINGS "" gpu packs runtime)
