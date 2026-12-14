@@ -9,7 +9,9 @@ controles SNES por instância SDL (#3), um ZIP Windows x64 ao lado do instalador
 Para o ZIP, extraia tudo em uma pasta nova, inicie
 `TmntIvTurtlesInTimeSNESRecomp.exe` e, se solicitado, selecione sua ROM USA
 sem cabeçalho de 1.048.576 bytes. A validação usa SHA-256. Preserve
-`%LOCALAPPDATA%\TMNTIVRecomp` ao trocar a pasta do programa.
+`%LOCALAPPDATA%\TMNTIVRecomp` ao trocar a pasta do programa; quando
+`RECOMPLAUNCHER_DATA` estiver definida (uso via RecompLauncher), a ROM importada,
+configurações, mods e saves ficam diretamente nessa pasta gerenciada.
 O catálogo em **Mods → Cheats** inclui 55 opções inicialmente desligadas.
 Controles iguais compartilham perfil. Confira os números das instâncias
 ao reiniciar. A instalação gerenciada pelo RecompLauncher aguarda validação.
@@ -23,7 +25,9 @@ recomp.board metadata (#6). Linux remains experimental.
 Extract the entire ZIP into a new folder. Start
 `TmntIvTurtlesInTimeSNESRecomp.exe` and, if prompted, select your own
 headerless 1,048,576-byte USA ROM. The application verifies SHA-256.
-Keep `%LOCALAPPDATA%\TMNTIVRecomp` when replacing the program folder.
+Keep `%LOCALAPPDATA%\TMNTIVRecomp` when replacing the program folder; when
+`RECOMPLAUNCHER_DATA` is set (under RecompLauncher), the imported ROM, settings,
+mods and saves are stored directly in that managed folder instead.
 **Mods → Cheats** contains 55 options, all off by default. Identical pads
 share a mapping profile. Check instance numbers after restarting.
 Managed installation through RecompLauncher still needs verification.

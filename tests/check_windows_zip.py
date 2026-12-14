@@ -56,4 +56,18 @@ with tempfile.TemporaryDirectory(prefix="TMNT [teste] ação ") as directory, Zi
             subprocess.run([updated / exe, "--validate-rom", imported], cwd=updated, env=env, check=True)
             assert config.read_text() == "[Graphics]\nFullscreen=0\n"
             assert save.read_bytes() == b"existing synthetic save"
+            # Under RecompLauncher, RECOMPLAUNCHER_DATA redirects ROM, saves and config away from LocalAppData.
+            isolated_local = root / "isolated-local"
+            isolated_local.mkdir()
+            recomp_data = updated / "recompdata"
+            recomp_env = {**os.environ, "LOCALAPPDATA": str(isolated_local),
+                          "RECOMPLAUNCHER_DATA": str(recomp_data)}
+            subprocess.run([updated / exe, "--import-rom", rom], cwd=updated, env=recomp_env, check=True)
+            recomp_rom, = recomp_data.glob("*.sfc")
+            assert recomp_rom.read_bytes() == rom.read_bytes()
+            assert (recomp_data / "saves").is_dir()
+            assert not (isolated_local / "TMNTIVRecomp").exists()
+            empty_rl_env = {**os.environ, "LOCALAPPDATA": str(isolated_local), "RECOMPLAUNCHER_DATA": ""}
+            subprocess.run([updated / exe, "--import-rom", rom], cwd=updated, env=empty_rl_env, check=True)
+            assert (isolated_local / "TMNTIVRecomp" / recomp_rom.name).read_bytes() == rom.read_bytes()
 print("ZIP checksum, manifest, root layout and extraction checks passed.")

@@ -37,6 +37,8 @@ with tempfile.TemporaryDirectory(prefix="tmnt-test-") as folder:
     run(*zig, "c++", "-std=c++20", *flags, runner / "mod_runtime.cpp",
         *objects, "-o", "cheats.exe")
     run(work / "cheats.exe", "mods/preloaded")
+    run(*zig, "cc", *flags, root / "tests/user_data_test.c", "-o", "userdata.exe")
+    run(work / "userdata.exe")
     if os.name == "nt":
         run(*zig, "cc", *flags, root / "tests/windows_gate.c", "sha256.o",
             "-lshell32", "-lcomdlg32", "-luser32", "-o", "gate.exe")

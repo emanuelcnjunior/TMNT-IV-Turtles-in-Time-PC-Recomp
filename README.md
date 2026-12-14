@@ -20,7 +20,7 @@ Port para Windows de **Teenage Mutant Ninja Turtles IV: Turtles in Time** (SNES,
 
 [Notas e testes da candidata](installer/RELEASE-v1.0.3.md)
 
-O instalador continua disponível na release pública abaixo. Para testar o candidato portátil Windows x64, extraia o ZIP inteiro e abra `TmntIvTurtlesInTimeSNESRecomp.exe` na raiz. No primeiro uso, selecione sua própria ROM USA sem cabeçalho. O programa reutiliza a ROM validada, configurações e saves em `%LOCALAPPDATA%\TMNTIVRecomp`. Para atualizar, extraia a nova versão em uma pasta de programa vazia. O ZIP segue o formato solicitado pelo RecompLauncher. Instalação, atualização e remoção pelo gerenciador aguardam teste integrado.
+O instalador continua disponível na release pública abaixo. Para testar o candidato portátil Windows x64, extraia o ZIP inteiro e abra `TmntIvTurtlesInTimeSNESRecomp.exe` na raiz. No primeiro uso, selecione sua própria ROM USA sem cabeçalho. O programa reutiliza a ROM validada, configurações e saves em `%LOCALAPPDATA%\TMNTIVRecomp` (ou diretamente na pasta informada em `RECOMPLAUNCHER_DATA`, quando executado pelo RecompLauncher). Para atualizar, extraia a nova versão em uma pasta de programa vazia. O ZIP segue o formato solicitado pelo RecompLauncher; o teste integrado no gerenciador permanece pendente após a publicação da release.
 
 Em Controles, selecione uma instância de controle para cada jogador, ou teclado para P1 e controle para P2. Modelos idênticos compartilham o perfil de mapeamento. Após reiniciar ou inverter a conexão, confira os assentos. A validação com dois controles físicos está pendente. Linux continua experimental.
 

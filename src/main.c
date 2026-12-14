@@ -25,6 +25,9 @@
  * complete list of hooks and what each is for.
  */
 
+#if !defined(_WIN32) && !defined(__ANDROID__) && !defined(_POSIX_C_SOURCE)
+#define _POSIX_C_SOURCE 200809L
+#endif
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -34,6 +37,7 @@
 #include "common_rtl.h"
 #include <string.h>
 #include <stdlib.h>
+#include "user_data.h"
 #include "snesrecomp_rom_identity.h"  /* generated from rom_identity.txt */
 
 #ifndef __ANDROID__
@@ -77,17 +81,16 @@ static int retail_run(int argc, char **argv) { return snesrecomp_desktop_main(&k
 int main(int argc, char **argv)
 {
 #ifdef _WIN32
-    wchar_t root[1024]; char utf8[3072], user_config[3072];
-    DWORD n = GetEnvironmentVariableW(L"LOCALAPPDATA", root, 1024);
-    if (!n || n > 950) goto save_path_error;
-    wcscat_s(root, 1024, L"\\TMNTIVRecomp");
-    if (!CreateDirectoryW(root, NULL) && GetLastError() != ERROR_ALREADY_EXISTS) goto save_path_error;
-    wchar_t config_path[1024];
-    swprintf_s(config_path,1024,L"%s\\config.ini",root);
-    if(!WideCharToMultiByte(CP_UTF8,0,config_path,-1,user_config,sizeof(user_config),NULL,NULL))goto save_path_error;
-    wcscat_s(root, 1024, L"\\saves");
-    if (!CreateDirectoryW(root, NULL) && GetLastError() != ERROR_ALREADY_EXISTS) goto save_path_error;
-    if (!WideCharToMultiByte(CP_UTF8, 0, root, -1, utf8, sizeof(utf8), NULL, NULL) ||
+    wchar_t root[TMNT_USER_PATH_CAP], config_path[TMNT_USER_PATH_CAP], saves_path[TMNT_USER_PATH_CAP];
+    char utf8[3072], user_config[3072];
+    int from_recomp_launcher = 0;
+    if (!tmnt_resolve_windows_data_dir(root, TMNT_USER_PATH_CAP, &from_recomp_launcher) ||
+        !tmnt_create_dirs_w(root) ||
+        !tmnt_join_w(config_path, TMNT_USER_PATH_CAP, root, L"config.ini") ||
+        !WideCharToMultiByte(CP_UTF8, 0, config_path, -1, user_config, sizeof(user_config), NULL, NULL) ||
+        !tmnt_join_w(saves_path, TMNT_USER_PATH_CAP, root, L"saves") ||
+        !tmnt_create_dirs_w(saves_path) ||
+        !WideCharToMultiByte(CP_UTF8, 0, saves_path, -1, utf8, sizeof(utf8), NULL, NULL) ||
         strlen(utf8) >= 1024) goto save_path_error;
     RtlSetSaveRoot(utf8);
     RtlSetQuickSaveRoot(utf8);
@@ -96,20 +99,50 @@ int main(int argc, char **argv)
     extern int tmnt_windows_main(int, char **, int (*)(int, char **));
     return tmnt_windows_main(argc, argv, retail_run);
 #else
+    int use_user_config = 0;
 #ifdef _WIN32
-    int explicit_config=0;
-    for(int i=1;i<argc;i++)if(!strcmp(argv[i],"--config"))explicit_config=1;
-    if(!explicit_config) {
-      char **args=calloc((size_t)argc+3,sizeof(*args));if(!args)return 1;
-      for(int i=0;i<argc;i++)args[i]=argv[i];args[argc]="--config";args[argc+1]=user_config;
-      int result=snesrecomp_desktop_main(&kGameHost,argc+2,args);free(args);return result;
+    use_user_config = 1;
+    if (from_recomp_launcher &&
+        (!tmnt_seed_user_files_w(root) || !SetCurrentDirectoryW(root))) goto save_path_error;
+#elif !defined(__ANDROID__)
+    char root[TMNT_USER_PATH_CAP], saves_path[TMNT_USER_PATH_CAP], user_config[TMNT_USER_PATH_CAP];
+    if (tmnt_resolve_posix_recomp_data_dir(root, sizeof(root))) {
+        if (!tmnt_create_dirs_posix(root) ||
+            !tmnt_join_posix(user_config, sizeof(user_config), root, "config.ini") ||
+            !tmnt_join_posix(saves_path, sizeof(saves_path), root, "saves") ||
+            !tmnt_create_dirs_posix(saves_path) ||
+            strlen(saves_path) >= 1024 ||
+            !tmnt_seed_user_files_posix(root) ||
+            chdir(root) != 0) {
+            fprintf(stderr, "Cannot prepare RECOMPLAUNCHER_DATA user data folder.\n");
+            return 1;
+        }
+        RtlSetSaveRoot(saves_path);
+        RtlSetQuickSaveRoot(saves_path);
+        use_user_config = 1;
     }
 #endif
+    if (use_user_config) {
+        int explicit_config = 0;
+        for (int i = 1; i < argc; i++) {
+            if (!strcmp(argv[i], "--config")) explicit_config = 1;
+        }
+        if (!explicit_config) {
+            char **args = calloc((size_t)argc + 3, sizeof(*args));
+            if (!args) return 1;
+            for (int i = 0; i < argc; i++) args[i] = argv[i];
+            args[argc] = "--config";
+            args[argc + 1] = user_config;
+            int result = snesrecomp_desktop_main(&kGameHost, argc + 2, args);
+            free(args);
+            return result;
+        }
+    }
     return snesrecomp_desktop_main(&kGameHost, argc, argv);
 #endif
 #ifdef _WIN32
 save_path_error:
-    MessageBoxW(NULL, L"Não foi possível preparar a pasta de saves em LocalAppData.\nCannot prepare the save folder in LocalAppData.",
+    MessageBoxW(NULL, L"Não foi possível preparar a pasta de dados e saves.\nCannot prepare the user data and save folder.",
                 L"TMNT IV", MB_OK | MB_ICONERROR);
     return 1;
 #endif
