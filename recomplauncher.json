@@ -6,8 +6,8 @@
   "inputs": [
     {
       "id": "game",
-      "label": "Your Teenage Mutant Ninja Turtles IV: Turtles in Time ROM (.sfc) of the USA release, without a copier header.",
-      "help": "Other regions, modified ROMs and headered copies are not accepted.",
+      "label": "Your TMNT IV ROM (USA, .sfc)",
+      "help": "Teenage Mutant Ninja Turtles IV: Turtles in Time, USA release, without a copier header. Other regions, modified ROMs and headered copies are not accepted.",
       "formats": [{ "type": "file", "extensions": ["sfc", "smc"] }],
       "dumps": [
         { "name": "USA", "size": 1048576, "crc32": "5940bd99" }
