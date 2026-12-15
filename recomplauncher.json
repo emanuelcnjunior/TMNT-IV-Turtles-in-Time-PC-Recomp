@@ -28,7 +28,8 @@
     {
       "id": "main",
       "format": "ini",
-      "file": [{ "path": "{data}/config.ini" }]
+      "file": [{ "path": "{data}/config.ini" }],
+      "new": { "Graphics/GraphicsProfileVersion": "4" }
     }
   ],
   "settings": [
