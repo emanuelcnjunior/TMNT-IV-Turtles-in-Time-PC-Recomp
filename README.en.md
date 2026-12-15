@@ -2,6 +2,8 @@
 
 [**🇧🇷 Português**](README.md) | [**🇺🇸 English**](README.en.md)
 
+<a href="https://recomplauncher.com/game/tmnt-iv-turtles-in-time-pc-recomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 <div align="center">
 
 ![TMNT IV: Turtles in Time logo](docs/screenshots/Logo%20Arcade%20Tartarugas%20Ninja%20IV.png)
