@@ -1,0 +1,58 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "TMNT IV: Turtles in Time PC",
+  "repo": "emanuelcnjunior/TMNT-IV-Turtles-in-Time-PC-Recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your TMNT IV ROM (USA, .sfc)",
+      "help": "Teenage Mutant Ninja Turtles IV: Turtles in Time, USA release, without a copier header. Other regions, modified ROMs and headered copies are not accepted.",
+      "formats": [{ "type": "file", "extensions": ["sfc", "smc"] }],
+      "dumps": [
+        { "name": "USA", "size": 1048576, "crc32": "5940bd99" }
+      ]
+    }
+  ],
+  "start": {
+    "program": ["TmntIvTurtlesInTimeSNESRecomp.exe"]
+  },
+  "prepare": {
+    "program": ["TmntIvTurtlesInTimeSNESRecomp.exe"],
+    "args": ["--prepare", "--game={input:game}"],
+    "label": "Importing your ROM",
+    "done": ["{data}/Teenage Mutant Ninja Turtles IV - Turtles in Time (USA).sfc"],
+    "keeps_copy": true
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [{ "path": "{data}/config.ini" }],
+      "new": { "Graphics/GraphicsProfileVersion": "4" }
+    }
+  ],
+  "settings": [
+    {
+      "id": "fullscreen",
+      "label": "Full Screen",
+      "help": "Start in full screen or in a window.",
+      "choices": [
+        { "label": "On", "set": { "Graphics/Fullscreen": "1" } },
+        { "label": "Off", "set": { "Graphics/Fullscreen": "0" } }
+      ],
+      "defaults": { "Graphics/Fullscreen": "1" }
+    }
+  ],
+  "saves": ["{data}/saves", "{data}/config.ini", "{data}/keybinds.ini"],
+  "folders": {
+    "game": [{ "path": "{data}" }],
+    "mods": [{ "path": "{data}/mods" }]
+  },
+  "actions": [
+    { "id": "mods", "label": "Open Mods Folder", "open": "mods" }
+  ],
+  "system": {
+    "windows": { "version": "10.0.18362" }
+  }
+}

@@ -90,6 +90,7 @@ $manifest = Get-ChildItem $stage -File -Recurse | ForEach-Object {
 }
 $manifest | ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $stage 'manifest.json')
 # Build from the audited stage, excluding the third-party cover from the ZIP.
+Invoke-Native python @('tests/check_launcher.py', '--runtime')
 Invoke-Native python @('scripts/package_windows.py', $stage, $Version)
 Invoke-Native $Iscc @("/DStageDir=$stage", "/DOutputDir=$(Join-Path $root 'dist')", "/DReleaseVersion=$Version", 'installer/tmnt.iss')
 $setup = Join-Path $root "dist/TMNT-IV-Turtles-in-Time-PC-Setup-v$Version.exe"

@@ -12,3 +12,4 @@ jobs:
           python-version: '3.13'
       - run: python -m pip install jsonschema==4.26.0
       - run: python tests/check_metadata.py
+      - run: python tests/check_launcher.py

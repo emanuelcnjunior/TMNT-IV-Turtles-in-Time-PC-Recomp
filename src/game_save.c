@@ -17,6 +17,9 @@ typedef struct {
     uint8_t reserved[2];
 } GameSaveHeader;
 #define TMNT_SAVE_SCHEMA_1_0_1 "aa82748a121816caa5ef40c41de8985f9554fb5904c62a71dabb77415543da17"
+/* Published Windows v1.0.3. The launcher changes affect the source hash
+ * but leave the machine serializer and execution-state layout unchanged. */
+#define TMNT_SAVE_SCHEMA_1_0_3 "003fa1b3b6a93a47f93cdd75c078919fc52d0b228824be555c6d441f5190d02a"
 static GameSaveHeader staged;
 static bool staged_valid;
 
@@ -41,9 +44,10 @@ void GameSaveExtra(SaveLoadInfo *sli) {
 static bool valid_header(const GameSaveHeader *h) {
     /* The HD presenter, diagnostics buffers and pack cache are host-only; the
      * Ppu and execution-state layouts stayed byte-for-byte compatible with
-     * 1.0.1. Keep that published schema readable while future layouts continue
+     * 1.0.1. Keep the published schemas readable while future layouts continue
      * to require the generated current schema below. */
     bool supported_schema = !memcmp(h->schema, TMNT_SAVE_SCHEMA, 65) ||
+        !memcmp(h->schema, TMNT_SAVE_SCHEMA_1_0_3, 65) ||
         !memcmp(h->schema, TMNT_SAVE_SCHEMA_1_0_1, 65);
     return h->magic == 0x34544d54 && h->version == 1 &&
         h->pc <= 0xffffff && cpu_pc24_resumable(h->pc) && h->wai <= 1 &&
