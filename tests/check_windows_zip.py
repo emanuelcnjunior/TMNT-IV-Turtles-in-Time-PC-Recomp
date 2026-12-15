@@ -24,6 +24,8 @@ with tempfile.TemporaryDirectory(prefix="TMNT [teste] ação ") as directory, Zi
     catalog = "mods/preloaded/packages/tmnt.cheats/1.0.0/manifest.toml"
     expected = Path(__file__).resolve().parents[1] / catalog
     assert bundle.read(catalog).replace(b"\r\n", b"\n") == expected.read_bytes().replace(b"\r\n", b"\n")
+    launcher = Path(__file__).resolve().parents[1] / "recomplauncher.json"
+    assert bundle.read("recomplauncher.json") == launcher.read_bytes()
     for item in manifest:
         path = PurePosixPath(item["path"])
         assert not path.is_absolute() and ".." not in path.parts and ":" not in str(path)

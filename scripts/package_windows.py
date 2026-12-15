@@ -9,6 +9,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 EXE = "TmntIvTurtlesInTimeSNESRecomp.exe"
 CATALOG = "mods/preloaded/packages/tmnt.cheats/1.0.0/manifest.toml"
+# RecompLauncher reads this at the top of the ZIP, next to the executable.
+LAUNCHER = "recomplauncher.json"
 REQUIRED = {
     EXE, CATALOG, "msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll",
     "licenses/project.txt", "licenses/framework.txt", "licenses/THIRD_PARTY_ATTRIBUTION.md",
@@ -65,6 +67,11 @@ def package(stage, version):
                     raise ValueError(f"Stage changed during packaging: {name}")
                 bundle.writestr(name, data)
                 manifest.append(dict(path=name, bytes=len(data), sha256=digest))
+            launcher = (Path(__file__).resolve().parents[1] / LAUNCHER).read_bytes()
+            json.loads(launcher)
+            bundle.writestr(LAUNCHER, launcher)
+            manifest.append(dict(path=LAUNCHER, bytes=len(launcher),
+                                 sha256=hashlib.sha256(launcher).hexdigest()))
             if missing := REQUIRED.difference(bundle.namelist()):
                 raise ValueError(f"Missing release files: {sorted(missing)}")
             bundle.writestr("manifest.json", json.dumps(manifest, indent=2))

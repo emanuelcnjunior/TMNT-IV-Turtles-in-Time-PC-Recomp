@@ -12,7 +12,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "scripts"))
-from package_windows import CATALOG, REQUIRED, package
+from package_windows import CATALOG, LAUNCHER, REQUIRED, package
 
 
 def record(name, data):
@@ -48,7 +48,8 @@ with tempfile.TemporaryDirectory(prefix="TMNT & ação ") as tmp:
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     assert Path(str(archive) + ".sha256").read_bytes() == f"{digest}  {archive.name}\n".encode()
     with ZipFile(archive) as bundle:
-        assert set(bundle.namelist()) == REQUIRED | {"manifest.json"}
+        assert set(bundle.namelist()) == REQUIRED | {LAUNCHER, "manifest.json"}
+        assert bundle.read(LAUNCHER) == (ROOT / LAUNCHER).read_bytes()
         bundle.extractall(root / "clean")
         for name in REQUIRED:
             assert (root / "clean" / name).read_bytes() == (stage / name).read_bytes()
