@@ -55,7 +55,7 @@ static int tmnt_create_dirs_w(const wchar_t *path) {
             *p = L'\\';
         }
     }
-    if (CreateDirectoryW(buf, NULL) || GetLastError() == ERROR_ALREADY_EXISTS) return 1;
+    if (CreateDirectoryW(buf, NULL)) return 1;
     DWORD attr = GetFileAttributesW(buf);
     return attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_DIRECTORY) != 0;
 }

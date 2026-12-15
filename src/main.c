@@ -81,6 +81,12 @@ static int retail_run(int argc, char **argv) { return snesrecomp_desktop_main(&k
 int main(int argc, char **argv)
 {
 #ifdef _WIN32
+#ifdef TMNT_RETAIL_WINDOWS
+    /* Setup must never enter the interactive save-path error handler. */
+    extern int tmnt_windows_main(int, char **, int (*)(int, char **));
+    if (argc > 1 && !strcmp(argv[1], "--prepare"))
+        return tmnt_windows_main(argc, argv, retail_run);
+#endif
     wchar_t root[TMNT_USER_PATH_CAP], config_path[TMNT_USER_PATH_CAP], saves_path[TMNT_USER_PATH_CAP];
     char utf8[3072], user_config[3072];
     int from_recomp_launcher = 0;
@@ -96,7 +102,6 @@ int main(int argc, char **argv)
     RtlSetQuickSaveRoot(utf8);
 #endif
 #ifdef TMNT_RETAIL_WINDOWS
-    extern int tmnt_windows_main(int, char **, int (*)(int, char **));
     return tmnt_windows_main(argc, argv, retail_run);
 #else
     int use_user_config = 0;

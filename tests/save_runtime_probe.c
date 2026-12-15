@@ -163,6 +163,24 @@ int main(int argc, char **argv) {
         if(RtlLoadSnapshotFromMemory(invalid,length)) return 27;
         digest(after);if(strcmp(before,after)) return 28;
     }
+    /* Simulate the exact v1.0.3 Windows header on a compatible snapshot. */
+    if (RtlSaveSnapshotToMemory(invalid, bytes) != bytes) return 25;
+    {
+        static const char old_schema[] =
+            "003fa1b3b6a93a47f93cdd75c078919fc52d0b228824be555c6d441f5190d02a";
+        static const char rom_hash[] =
+            "5b82cdd6f2da56f43680d6a5021faebe2e06036d30602c1a7917aa414cf8b5f4";
+        size_t pos = 0;
+        while (pos + sizeof rom_hash <= bytes &&
+               memcmp(invalid + pos, rom_hash, sizeof rom_hash)) ++pos;
+        pos += sizeof rom_hash;
+        if (pos + sizeof old_schema + 4 > bytes) return 26;
+        memcpy(invalid + pos, old_schema, sizeof old_schema);
+        uint32_t crc = crc32_compute(invalid, bytes - 4);
+        memcpy(invalid + bytes - 4, &crc, 4);
+        if (!RtlLoadSnapshotFromMemory(invalid, bytes)) return 29;
+        puts("PASS: v1.0.3 Windows schema accepted");
+    }
     free(invalid);puts("PASS: corruption, truncation, wrong ROM/schema/identity preserve live state");
     /* Pure overlay contract: opening, navigating, drawing and cancelling
      * must not advance or modify any serialized guest state or visible pixel.

@@ -39,13 +39,32 @@ with tempfile.TemporaryDirectory(prefix="TMNT [teste] ação ") as directory, Zi
         profile = root / "test-profile"
         profile.mkdir()
         env = {**os.environ, "LOCALAPPDATA": str(profile)}
+        env.pop("RECOMPLAUNCHER_DATA", None)
+        managed = root / "profile ação"
+        def prepare(*args, code, message, folder=managed, install=root):
+            result = subprocess.run([install / exe, "--prepare", *args], cwd=install,
+                                    env={**env, "RECOMPLAUNCHER_DATA": str(folder)},
+                                    capture_output=True, timeout=30)
+            assert result.returncode == code and message in result.stdout, result.returncode
+
         invalid = root / "invalid.sfc"
         invalid.write_bytes(bytes(1048576))
+        prepare(code=1, message=b"wrong-input game")
+        prepare("--game", invalid, code=2, message=b"wrong-input game")
+        prepare("--game=" + str(invalid), code=2, message=b"wrong-input game")
+        prepare("--game=", code=1, message=b"Usage:")
+        prepare(code=1, message=b"Cannot create", folder=invalid / "blocked")
+        prepare(code=1, message=b"too long", folder=root / ("a" * 200))
+        assert not list(managed.glob("*.sfc"))
+        assert not (managed / "saves").exists()
         for option in ("--validate-rom", "--import-rom"):
             assert subprocess.run([root / exe, option, invalid], cwd=root, env=env).returncode == 2
         if rom:
             subprocess.run([root / exe, "--validate-rom", rom], cwd=root, env=env, check=True)
             subprocess.run([root / exe, "--import-rom", rom], cwd=root, env=env, check=True)
+            prepare("--game=" + str(rom), code=0, message=b"Ready to play")
+            copy, = managed.glob("*.sfc")
+            assert copy.read_bytes() == rom.read_bytes()
             data_dir = profile / "TMNTIVRecomp"
             imported, = data_dir.glob("*.sfc")
             assert imported.read_bytes() == rom.read_bytes()
@@ -55,6 +74,18 @@ with tempfile.TemporaryDirectory(prefix="TMNT [teste] ação ") as directory, Zi
             config.write_text("[Graphics]\nFullscreen=0\n", encoding="ascii")
             updated = root / "new program folder"
             bundle.extractall(updated)
+            for key in ("config.ini", "keybinds.ini", "saves/demo.state", "mods/demo.txt"):
+                path = managed / key
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(b"preserve")
+            prepare(code=0, message=b"Already set up", install=updated)
+            copy.write_bytes(b"corrupt")
+            prepare("--game", invalid, code=2, message=b"wrong-input game", install=updated)
+            assert copy.read_bytes() == b"corrupt"
+            prepare("--game", rom, code=0, message=b"Ready to play", install=updated)
+            assert copy.read_bytes() == rom.read_bytes()
+            for key in ("config.ini", "keybinds.ini", "saves/demo.state", "mods/demo.txt"):
+                assert (managed / key).read_bytes() == b"preserve"
             subprocess.run([updated / exe, "--validate-rom", imported], cwd=updated, env=env, check=True)
             assert config.read_text() == "[Graphics]\nFullscreen=0\n"
             assert save.read_bytes() == b"existing synthetic save"
