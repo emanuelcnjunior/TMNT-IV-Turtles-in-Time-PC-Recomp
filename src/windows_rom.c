@@ -37,10 +37,9 @@ static unsigned char *read_rom(const wchar_t *path) {
     }
     return data;
 }
-static int store_rom(const wchar_t *dir, const wchar_t *dest, const unsigned char *data) {
-    wchar_t temp[MAX_PATH]; DWORD written; int ok = 0;
-    if (!GetTempFileNameW(dir, L"rom", 0, temp)) return 0;
-    HANDLE f = CreateFileW(temp, GENERIC_WRITE, 0, NULL, TRUNCATE_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+static int write_rom(const wchar_t *temp, DWORD disposition, const wchar_t *dest, const unsigned char *data) {
+    DWORD written; int ok = 0;
+    HANDLE f = CreateFileW(temp, GENERIC_WRITE, 0, NULL, disposition, FILE_ATTRIBUTE_NORMAL, NULL);
     if (f != INVALID_HANDLE_VALUE) {
         ok = WriteFile(f, data, 1048576, &written, NULL) && written == 1048576 && FlushFileBuffers(f);
         CloseHandle(f);
@@ -49,31 +48,93 @@ static int store_rom(const wchar_t *dir, const wchar_t *dest, const unsigned cha
     if (!ok) DeleteFileW(temp);
     return ok;
 }
+static int store_rom(const wchar_t *dir, const wchar_t *dest, const unsigned char *data) {
+    wchar_t temp[MAX_PATH];
+    if (!GetTempFileNameW(dir, L"rom", 0, temp)) return 0;
+    return write_rom(temp, TRUNCATE_EXISTING, dest, data);
+}
+/* Setup step output goes to the inherited stdout handle; this is a GUI program. */
+static void say(const char *line) {
+    HANDLE out = GetStdHandle(STD_OUTPUT_HANDLE); DWORD n;
+    if (!out || out == INVALID_HANDLE_VALUE) return;
+    WriteFile(out, line, (DWORD)strlen(line), &n, NULL);
+    WriteFile(out, "\n", 1, &n, NULL);
+}
+/* --prepare [--game=<rom>]: RecompLauncher's windowless setup step. It never
+ * opens a window or asks anything, prints "progress <0-1> <text>" lines, and
+ * succeeds without the ROM when a verified copy is already imported. */
+static int prepare(const wchar_t *dir, const wchar_t *dest, const wchar_t *game) {
+    wchar_t lock_path[TMNT_USER_PATH_CAP], partial[TMNT_USER_PATH_CAP];
+    if (!tmnt_join_w(lock_path, TMNT_USER_PATH_CAP, dir, L"tmnt-prepare.lock") ||
+        !tmnt_join_w(partial, TMNT_USER_PATH_CAP, dir, L"tmnt-prepare-rom.partial")) return 1;
+    /* Windows releases this lock when the process ends, even when it is killed,
+     * so holding it means any partial copy left behind is from a finished run. */
+    HANDLE lock = CreateFileW(lock_path, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS,
+                              FILE_ATTRIBUTE_TEMPORARY | FILE_FLAG_DELETE_ON_CLOSE, NULL);
+    if (lock == INVALID_HANDLE_VALUE) {
+        say("Another setup of this game is still running. Wait for it to finish, then try again.");
+        return 1;
+    }
+    DeleteFileW(partial);
+    say("progress 0.1 Checking your ROM");
+    unsigned char *data = read_rom(dest);
+    int rc = 0;
+    if (data) say("progress 1 Already set up");
+    else if (!game) {
+        say("Your ROM has not been imported yet. Choose your USA ROM (.sfc) and set up again.");
+        rc = 1;
+    } else if (!(data = read_rom(game))) {
+        say("wrong-input game This is not the original USA ROM without a copier header (1048576 bytes, CRC32 5940BD99).");
+        rc = 2;
+    } else {
+        say("progress 0.5 Importing your ROM");
+        if (write_rom(partial, CREATE_ALWAYS, dest, data)) say("progress 1 Ready to play");
+        else { say("Cannot save the ROM in the game's data folder. Check the drive has free space, then set up again."); rc = 3; }
+    }
+    free(data);
+    CloseHandle(lock);
+    return rc;
+}
 /* The installer stages this catalog in user data. Portable installs carry
  * the same built-in package beside the executable. Seed only missing files. */
 static int seed_user_files(const wchar_t *dir) {
     return tmnt_seed_user_files_w(dir);
 }
-/* --validate-rom and --import-rom are noninteractive release acceptance probes. */
+/* --validate-rom and --import-rom are noninteractive release acceptance probes.
+ * --prepare is the same import for RecompLauncher's setup step. */
 int tmnt_windows_main(int argc, char **argv, int (*run)(int, char **)) {
     int wc; wchar_t **wa = CommandLineToArgvW(GetCommandLineW(), &wc);
     if (!wa) return 1;
     int validate = wc == 3 && !wcscmp(wa[1], L"--validate-rom");
     int import = wc == 3 && !wcscmp(wa[1], L"--import-rom");
     int rom_arg = wc == 3 && !wcscmp(wa[1], L"--rom");
+    const wchar_t *given = (import || rom_arg) ? wa[2] : NULL;
+    /* --game <rom> or --game=<rom> works like --rom, alone or after --prepare. */
+    int prepare_mode = wc >= 2 && !wcscmp(wa[1], L"--prepare");
+    int first = prepare_mode ? 2 : 1;
+    const wchar_t *game = NULL;
+    if (wc == first + 2 && !wcscmp(wa[first], L"--game")) game = wa[first + 1];
+    else if (wc == first + 1 && !wcsncmp(wa[first], L"--game=", 7) && wa[first][7]) game = wa[first] + 7;
+    if (prepare_mode && wc > 2 && !game) {
+        say("Usage: --prepare [--game=<path to your USA ROM>]"); LocalFree(wa); return 1;
+    }
+    if (!prepare_mode && game) { given = game; rom_arg = 1; }
     if (validate) { unsigned char *p = read_rom(wa[2]); int ok = p != NULL; free(p); LocalFree(wa); return ok ? 0 : 2; }
     wchar_t dir[TMNT_USER_PATH_CAP], dest[TMNT_USER_PATH_CAP], selected[MAX_PATH] = L"";
     if (!tmnt_resolve_windows_data_dir(dir, TMNT_USER_PATH_CAP, NULL) ||
         wcslen(dir) + 65 >= MAX_PATH) { LocalFree(wa); return 1; }
     if (!tmnt_create_dirs_w(dir)) {
-        error(L"Não foi possível criar a pasta de dados. / Cannot create the user data folder."); LocalFree(wa); return 1;
+        if (prepare_mode) say("Cannot create the game's data folder.");
+        else error(L"Não foi possível criar a pasta de dados. / Cannot create the user data folder.");
+        LocalFree(wa); return 1;
     }
     if (!tmnt_join_w(dest, TMNT_USER_PATH_CAP, dir, canonical)) { LocalFree(wa); return 1; }
+    if (prepare_mode) { int rc = prepare(dir, dest, game); LocalFree(wa); return rc; }
     unsigned char *data = import ? NULL : read_rom(dest);
     if (data) free(data);
     else for (;;) {
         const wchar_t *candidate = selected;
-        if (import || rom_arg) candidate = wa[2];
+        if (import || rom_arg) candidate = given;
         else {
             OPENFILENAMEW picker = {0}; picker.lStructSize = sizeof(picker);
             picker.lpstrTitle = L"Selecione sua ROM USA original / Select your original USA ROM";

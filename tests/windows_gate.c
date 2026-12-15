@@ -51,6 +51,25 @@ int main(void) {
     for (int i = 1; i < 1048576; ++i) fputc(0, fp);
     fclose(fp);
     assert(!read_rom(L"invalid.sfc"));
-    puts("PASS: catalog seed, preservation, missing/short/wrong digest ROM");
+    wchar_t pdir[MAX_PATH], pdest[MAX_PATH], plock[MAX_PATH], ppartial[MAX_PATH];
+    assert(GetCurrentDirectoryW(MAX_PATH, pdir) < MAX_PATH - 120);
+    wcscat_s(pdir, MAX_PATH, L"\\prepare-user");
+    assert(CreateDirectoryW(pdir, NULL));
+    assert(tmnt_join_w(pdest, MAX_PATH, pdir, canonical));
+    assert(tmnt_join_w(plock, MAX_PATH, pdir, L"tmnt-prepare.lock"));
+    assert(tmnt_join_w(ppartial, MAX_PATH, pdir, L"tmnt-prepare-rom.partial"));
+    fp = _wfopen(ppartial, L"wb");
+    assert(fp && fputs("cut short", fp) >= 0);
+    fclose(fp);
+    assert(prepare(pdir, pdest, NULL) == 1);
+    assert(GetFileAttributesW(ppartial) == INVALID_FILE_ATTRIBUTES);
+    assert(GetFileAttributesW(plock) == INVALID_FILE_ATTRIBUTES);
+    assert(prepare(pdir, pdest, L"invalid.sfc") == 2);
+    assert(GetFileAttributesW(pdest) == INVALID_FILE_ATTRIBUTES);
+    HANDLE held = CreateFileW(plock, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_FLAG_DELETE_ON_CLOSE, NULL);
+    assert(held != INVALID_HANDLE_VALUE);
+    assert(prepare(pdir, pdest, L"invalid.sfc") == 1);
+    CloseHandle(held);
+    puts("PASS: catalog seed, preservation, missing/short/wrong digest ROM, prepare step");
     return 0;
 }
