@@ -81,7 +81,7 @@ static int prepare(const wchar_t *dir, const wchar_t *dest, const wchar_t *game)
     int rc = 0;
     if (data) say("progress 1 Already set up");
     else if (!game) {
-        say("Your ROM has not been imported yet. Choose your USA ROM (.sfc) and set up again.");
+        say("wrong-input game Your ROM has not been imported yet. Choose your USA ROM (.sfc).");
         rc = 1;
     } else if (!(data = read_rom(game))) {
         say("wrong-input game This is not the original USA ROM without a copier header (1048576 bytes, CRC32 5940BD99).");
@@ -108,17 +108,14 @@ int tmnt_windows_main(int argc, char **argv, int (*run)(int, char **)) {
     int validate = wc == 3 && !wcscmp(wa[1], L"--validate-rom");
     int import = wc == 3 && !wcscmp(wa[1], L"--import-rom");
     int rom_arg = wc == 3 && !wcscmp(wa[1], L"--rom");
-    const wchar_t *given = (import || rom_arg) ? wa[2] : NULL;
-    /* --game <rom> or --game=<rom> works like --rom, alone or after --prepare. */
+    /* --game <rom> and --game=<rom> are accepted only after --prepare. */
     int prepare_mode = wc >= 2 && !wcscmp(wa[1], L"--prepare");
-    int first = prepare_mode ? 2 : 1;
     const wchar_t *game = NULL;
-    if (wc == first + 2 && !wcscmp(wa[first], L"--game")) game = wa[first + 1];
-    else if (wc == first + 1 && !wcsncmp(wa[first], L"--game=", 7) && wa[first][7]) game = wa[first] + 7;
+    if (prepare_mode && wc == 4 && !wcscmp(wa[2], L"--game")) game = wa[3];
+    else if (prepare_mode && wc == 3 && !wcsncmp(wa[2], L"--game=", 7) && wa[2][7]) game = wa[2] + 7;
     if (prepare_mode && wc > 2 && !game) {
         say("Usage: --prepare [--game=<path to your USA ROM>]"); LocalFree(wa); return 1;
     }
-    if (!prepare_mode && game) { given = game; rom_arg = 1; }
     if (validate) { unsigned char *p = read_rom(wa[2]); int ok = p != NULL; free(p); LocalFree(wa); return ok ? 0 : 2; }
     wchar_t dir[TMNT_USER_PATH_CAP], dest[TMNT_USER_PATH_CAP], selected[MAX_PATH] = L"";
     if (!tmnt_resolve_windows_data_dir(dir, TMNT_USER_PATH_CAP, NULL) ||
@@ -134,7 +131,7 @@ int tmnt_windows_main(int argc, char **argv, int (*run)(int, char **)) {
     if (data) free(data);
     else for (;;) {
         const wchar_t *candidate = selected;
-        if (import || rom_arg) candidate = given;
+        if (import || rom_arg) candidate = wa[2];
         else {
             OPENFILENAMEW picker = {0}; picker.lStructSize = sizeof(picker);
             picker.lpstrTitle = L"Selecione sua ROM USA original / Select your original USA ROM";

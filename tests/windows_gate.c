@@ -2,6 +2,7 @@
  * Run from a temporary folder containing the staged cheat manifest. */
 #include "../src/windows_rom.c"
 #include <assert.h>
+#include <string.h>
 int main(void) {
     wchar_t dir[MAX_PATH];
     assert(GetCurrentDirectoryW(MAX_PATH, dir) < MAX_PATH - 110);
@@ -61,7 +62,15 @@ int main(void) {
     fp = _wfopen(ppartial, L"wb");
     assert(fp && fputs("cut short", fp) >= 0);
     fclose(fp);
+    HANDLE out = GetStdHandle(STD_OUTPUT_HANDLE);
+    HANDLE log = CreateFileW(L"prepare-out.txt", GENERIC_READ | GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
+    assert(log != INVALID_HANDLE_VALUE && SetStdHandle(STD_OUTPUT_HANDLE, log));
     assert(prepare(pdir, pdest, NULL) == 1);
+    assert(SetStdHandle(STD_OUTPUT_HANDLE, out));
+    char said[512] = {0}; DWORD got;
+    assert(SetFilePointer(log, 0, NULL, FILE_BEGIN) == 0 && ReadFile(log, said, sizeof(said) - 1, &got, NULL));
+    CloseHandle(log);
+    assert(strstr(said, "\nwrong-input game Your ROM has not been imported yet. Choose your USA ROM (.sfc).\n"));
     assert(GetFileAttributesW(ppartial) == INVALID_FILE_ATTRIBUTES);
     assert(GetFileAttributesW(plock) == INVALID_FILE_ATTRIBUTES);
     assert(prepare(pdir, pdest, L"invalid.sfc") == 2);
