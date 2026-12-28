@@ -18,11 +18,9 @@ Port para Windows de **Teenage Mutant Ninja Turtles IV: Turtles in Time** (SNES,
 
 > **A ROM não está incluída.** Você deve fornecer sua própria cópia da versão USA compatível. O projeto não é afiliado à Konami, Nintendo ou aos detentores dos direitos de Teenage Mutant Ninja Turtles.
 
-## Candidato v1.0.3
+## Windows x64 v1.0.4
 
-[Notas e testes da candidata](installer/RELEASE-v1.0.3.md)
-
-O instalador continua disponível na release pública abaixo. Para testar o candidato portátil Windows x64, extraia o ZIP inteiro e abra `TmntIvTurtlesInTimeSNESRecomp.exe` na raiz. No primeiro uso, selecione sua própria ROM USA sem cabeçalho. O programa reutiliza a ROM validada, configurações e saves em `%LOCALAPPDATA%\TMNTIVRecomp` (ou diretamente na pasta informada em `RECOMPLAUNCHER_DATA`, quando executado pelo RecompLauncher). Para atualizar, extraia a nova versão em uma pasta de programa vazia. O ZIP segue o formato solicitado pelo RecompLauncher; o teste integrado no gerenciador permanece pendente após a publicação da release.
+[Baixar o ZIP da v1.0.4](https://github.com/emanuelcnjunior/TMNT-IV-Turtles-in-Time-PC-Recomp/releases/tag/v1.0.4). Extraia o ZIP em uma pasta nova e abra `TmntIvTurtlesInTimeSNESRecomp.exe`. Na primeira vez, selecione sua ROM USA. Para carregar o save rápido, segure L3 e aperte RT/R2 no mesmo controle.
 
 Em Controles, selecione uma instância de controle para cada jogador, ou teclado para P1 e controle para P2. Modelos idênticos compartilham o perfil de mapeamento. Após reiniciar ou inverter a conexão, confira os assentos. A validação com dois controles físicos está pendente. Linux continua experimental.
 
@@ -58,7 +56,7 @@ Nesta compilação, abra **Mods** no launcher, procure o grupo **Cheats**, ative
 | Ação | Teclado | Controle |
 |---|---|---|
 | Salvamento rápido (Quick Save) | **F1** | **LT / L2** |
-| Carregamento rápido (Quick Load) | **F2** | **RT / R2** |
+| Carregamento rápido (Quick Load) | **F2** | **L3 + RT/R2** |
 | Lista de saves | **F11** | Consulte o mapeamento no launcher |
 | Alternar Original / HD | **F6** | **Start** (também mantém a função Start do jogo) |
 | Configurações gráficas | **F10** | Via interface |
@@ -114,7 +112,7 @@ A captura da interface mostra uma lista visual de **seis posições: cinco slots
 - **X (teclado) ou botão A (controle):** carrega o slot selecionado.
 - **S (teclado) ou botão X (controle):** salva no slot selecionado, conforme as instruções exibidas na tela.
 - **Esc (teclado) ou botão B (controle):** volta ao jogo.
-- **F1 / LT-L2** e **F2 / RT-R2:** acesso rápido a salvar e carregar, respectivamente.
+- **F1 / LT-L2** e **F2 / L3 + RT-R2:** acesso rápido a salvar e carregar, respectivamente.
 
 Os saves ficam em `%LOCALAPPDATA%\\TMNTIVRecomp\\saves\\`. Slots incompatíveis com alterações de formato/runtime podem não carregar; mantenha backup antes de atualizar.
 

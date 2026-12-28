@@ -18,11 +18,9 @@ A Windows port of **Teenage Mutant Ninja Turtles IV: Turtles in Time** (SNES, US
 
 > **ROM not included.** You must provide your own compatible USA copy. This is an unofficial project not affiliated with Konami, Nintendo, or the Teenage Mutant Ninja Turtles rights holders.
 
-## v1.0.3 candidate
+## Windows x64 v1.0.4
 
-[Candidate notes and tests](installer/RELEASE-v1.0.3.md)
-
-The public installer is linked below. To test the Windows x64 portable candidate, extract the entire ZIP and open `TmntIvTurtlesInTimeSNESRecomp.exe` at its root. On first use, select your own headerless USA ROM. The program reuses the verified ROM, settings and saves in `%LOCALAPPDATA%\TMNTIVRecomp` (or directly inside `RECOMPLAUNCHER_DATA` when launched by RecompLauncher). To update, extract the new version into an empty program folder. The ZIP follows the format requested by RecompLauncher; full managed integration testing remains pending after release publication.
+[Download the v1.0.4 ZIP](https://github.com/emanuelcnjunior/TMNT-IV-Turtles-in-Time-PC-Recomp/releases/tag/v1.0.4). Extract the ZIP into a new folder and open `TmntIvTurtlesInTimeSNESRecomp.exe`. On first launch, select your USA ROM. To quick-load, hold L3 and press RT/R2 on the same controller.
 
 In Controllers, select one controller instance per player, or keyboard for P1 and a controller for P2. Identical models share their mapping profile. Check seats after restarting or reversing connection order. Testing with two physical controllers is pending. Linux remains experimental.
 
@@ -58,7 +56,7 @@ In this build, open **Mods** in the launcher, find the **Cheats** group, enable 
 | Action | Keyboard | Controller |
 |---|---|---|
 | Quick Save | **F1** | **LT / L2** |
-| Quick Load | **F2** | **RT / R2** |
+| Quick Load | **F2** | **L3 + RT/R2** |
 | Save-state list | **F11** | See launcher mappings |
 | Toggle Original / HD | **F6** | **Start** (still acts as Start in-game) |
 | Graphics settings | **F10** | Via UI |
@@ -114,7 +112,7 @@ The captured UI shows **six positions: five manual slots and one Quick Save**, w
 - **X (keyboard) or A (controller):** load the selected slot.
 - **S (keyboard) or X (controller):** save to the selected slot, following the on-screen legend.
 - **Esc (keyboard) or B (controller):** go back.
-- **F1 / LT-L2** and **F2 / RT-R2:** quick-save and quick-load respectively.
+- **F1 / LT-L2** and **F2 / L3 + RT-R2:** quick-save and quick-load respectively.
 
 Save files are stored in `%LOCALAPPDATA%\\TMNTIVRecomp\\saves\\`. Save-state formats may become incompatible after runtime updates; make a backup before upgrading.
 

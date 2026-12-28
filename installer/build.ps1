@@ -1,10 +1,11 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
  [string]$BuildDir = 'build',
  [string]$Iscc = 'ISCC.exe',
  [string]$CrtDir = '',
  [ValidatePattern('^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$')]
  [string]$Version = (Get-Content (Join-Path $PSScriptRoot '../VERSION') -Raw).Trim(),
+ [switch]$ZipOnly,
  [switch]$SkipBuild
 )
 $ErrorActionPreference = 'Stop'
@@ -92,6 +93,7 @@ $manifest | ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $stage 'manif
 # Build from the audited stage, excluding the third-party cover from the ZIP.
 Invoke-Native python @('tests/check_launcher.py', '--runtime')
 Invoke-Native python @('scripts/package_windows.py', $stage, $Version)
+if ($ZipOnly) { return }
 Invoke-Native $Iscc @("/DStageDir=$stage", "/DOutputDir=$(Join-Path $root 'dist')", "/DReleaseVersion=$Version", 'installer/tmnt.iss')
 $setup = Join-Path $root "dist/TMNT-IV-Turtles-in-Time-PC-Setup-v$Version.exe"
 (Get-FileHash $setup -Algorithm SHA256).Hash + '  ' + (Split-Path $setup -Leaf) | Set-Content ($setup + '.sha256')
