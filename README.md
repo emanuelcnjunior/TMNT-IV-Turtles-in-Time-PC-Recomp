@@ -46,7 +46,7 @@ Nesta compilação, abra **Mods** no launcher, procure o grupo **Cheats**, ative
 | Ação | Teclado | Controle |
 |---|---|---|
 | Salvamento rápido (Quick Save) | **F1** | **LT / L2** |
-| Carregamento rápido (Quick Load) | **F2** | **RT / R2** |
+| Carregamento rápido (Quick Load) | **F2** | **L3 + RT/R2** |
 | Lista de saves | **F11** | Consulte o mapeamento no launcher |
 | Alternar Original / HD | **F6** | **Start** (também mantém a função Start do jogo) |
 | Configurações gráficas | **F10** | Via interface |
@@ -102,7 +102,7 @@ A captura da interface mostra uma lista visual de **seis posições: cinco slots
 - **X (teclado) ou botão A (controle):** carrega o slot selecionado.
 - **S (teclado) ou botão X (controle):** salva no slot selecionado, conforme as instruções exibidas na tela.
 - **Esc (teclado) ou botão B (controle):** volta ao jogo.
-- **F1 / LT-L2** e **F2 / RT-R2:** acesso rápido a salvar e carregar, respectivamente.
+- **F1 / LT-L2** e **F2 / L3 + RT-R2:** acesso rápido a salvar e carregar, respectivamente.
 
 Os saves ficam em `%LOCALAPPDATA%\\TMNTIVRecomp\\saves\\`. Slots incompatíveis com alterações de formato/runtime podem não carregar; mantenha backup antes de atualizar.
 

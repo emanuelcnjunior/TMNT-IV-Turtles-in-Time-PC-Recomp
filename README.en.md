@@ -46,7 +46,7 @@ In this build, open **Mods** in the launcher, find the **Cheats** group, enable 
 | Action | Keyboard | Controller |
 |---|---|---|
 | Quick Save | **F1** | **LT / L2** |
-| Quick Load | **F2** | **RT / R2** |
+| Quick Load | **F2** | **L3 + RT/R2** |
 | Save-state list | **F11** | See launcher mappings |
 | Toggle Original / HD | **F6** | **Start** (still acts as Start in-game) |
 | Graphics settings | **F10** | Via UI |
@@ -102,7 +102,7 @@ The captured UI shows **six positions: five manual slots and one Quick Save**, w
 - **X (keyboard) or A (controller):** load the selected slot.
 - **S (keyboard) or X (controller):** save to the selected slot, following the on-screen legend.
 - **Esc (keyboard) or B (controller):** go back.
-- **F1 / LT-L2** and **F2 / RT-R2:** quick-save and quick-load respectively.
+- **F1 / LT-L2** and **F2 / L3 + RT-R2:** quick-save and quick-load respectively.
 
 Save files are stored in `%LOCALAPPDATA%\\TMNTIVRecomp\\saves\\`. Save-state formats may become incompatible after runtime updates; make a backup before upgrading.
 
