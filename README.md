@@ -52,6 +52,8 @@ Nesta compilação, abra **Mods** no launcher, procure o grupo **Cheats**, ative
 | Configurações gráficas | **F10** | Via interface |
 | Abrir o launcher | **Ctrl + L** | — |
 
+**Na v1.0.3 para Windows**, apertar RT/R2 em qualquer um dos dois controles pode restaurar o último save rápido. Na branch `dev`, o novo atalho padrão exige segurar L3 (pressionar o analógico esquerdo) e então apertar RT/R2 no mesmo controle.
+
 Os atalhos do teclado podem ser configurados em **Settings > Hotkeys**. Os comandos disponíveis podem depender da configuração do controle.
 
 ### 💾 Save Game

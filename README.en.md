@@ -52,6 +52,8 @@ In this build, open **Mods** in the launcher, find the **Cheats** group, enable 
 | Graphics settings | **F10** | Via UI |
 | Open launcher | **Ctrl + L** | — |
 
+**In v1.0.3 for Windows**, pressing RT/R2 on either controller can restore the last quick save. On the `dev` branch, the new default shortcut requires holding L3 (click the left stick) and then pressing RT/R2 on the same controller.
+
 Keyboard shortcuts can be remapped under **Settings > Hotkeys**. Controller behavior can vary with your mappings.
 
 ### 💾 Save games
